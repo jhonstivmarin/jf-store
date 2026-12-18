@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JF Store | Ropa Urbana</title>
+  <meta name="description" content="JF Store: tienda de ropa urbana con colecciones Básicos, Oversize, Streetwear y Deportivo. Carrito de compras y pedidos por WhatsApp.">
+  <meta name="theme-color" content="#0b0b0b">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="JF Store | Ropa Urbana">
+  <meta property="og:description" content="Tienda de ropa urbana con carrito de compras y pedidos por WhatsApp.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="topbar">
+    <div class="topbar__track">
+      <span>Envíos a todo Colombia</span>
+      <span>Nueva colección disponible</span>
+      <span>Cambios hasta 30 días</span>
+      <span>Diseños exclusivos</span>
+      <span>Envíos a todo Colombia</span>
+      <span>Nueva colección disponible</span>
+      <span>Cambios hasta 30 días</span>
+      <span>Diseños exclusivos</span>
+    </div>
+  </div>
+
+  <header class="header">
+    <a href="#" class="logo">JF STORE</a>
+
+    <nav class="nav">
+      <a href="#inicio">Inicio</a>
+      <a href="#productos">Productos</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <div class="header__icons">
+      <button class="icon-btn" id="searchBtn" aria-label="Buscar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.5-3.5" />
+        </svg>
+      </button>
+      <button class="icon-btn" aria-label="Mi cuenta">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
+        </svg>
+      </button>
+      <button class="icon-btn cart-btn" id="cartBtn" aria-label="Abrir carrito">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 7h12l-1 13H7L6 7z" />
+          <path d="M9 7a3 3 0 0 1 6 0" />
+        </svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="#inicio">Inicio</a>
+    <a href="#productos">Productos</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#contacto">Contacto</a>
+    <span class="mobile-nav__tag">JF Store — Más que ropa</span>
+  </nav>
+
+  <div class="search" id="search">
+    <div class="search__bar">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="M20 20l-3.5-3.5"/>
+      </svg>
+      <input type="text" id="searchInput" placeholder="Buscar productos..." autocomplete="off">
+      <button class="icon-btn" id="closeSearch" aria-label="Cerrar búsqueda">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="search__body">
+      <div id="searchSuggestions">
+        <span class="search__label">Búsquedas populares</span>
+        <div class="chips">
+          <button class="chip" data-search="Jordan">Oversize</button>
+          <button class="chip" data-search="Tenis">Tenis</button>
+          <button class="chip" data-search="Hoodie">Hoodie</button>
+          <button class="chip" data-search="Gorra">Gorra</button>
+        </div>
+      </div>
+      <div class="search__results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <section class="hero" id="inicio">
+    <div class="hero__content">
+      <span class="hero__tag">Colección 2026 — Drop 01</span>
+      <h1 class="hero__title">
+        <img src="img/logo.png" alt="JF Store - Más que ropa" style="max-width: 380px; width: 100%">
+      </h1>
+      <p class="hero__text">
+        Prendas urbanas con diseño propio, pensaba para que armes tut estilo.
+      </p>
+      <div class="hero__actions">
+        <a href="#productos" class="btn btn--light">Comprar ahora</a>
+        <a href="#nosotros" class="btn btn--outline">Conócenos</a>
+      </div>
+      <div class="hero__stats">
+        <div>
+          <strong>4</strong>
+          <span>Colecciones</span>
+        </div>
+        <div>
+          <strong>+200</strong>
+          <span>Referencias</span>
+        </div>
+        <div>
+          <strong>24h</strong>
+          <span>Despachos</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__slider" id="heroSlider">
+      <div class="slide active" data-label="Drop 01 / Temporada 2026">
+        <img src="img/hero/1.jpg" alt="Colección JF Store" onerror="this.remove()">
+      </div>
+      <div class="slide" data-label="Nueva Colección">
+        <img src="img/hero/2.jpg" alt="Nueva Colección JF Store" onerror="this.remove()">
+      </div>
+      <div class="slide" data-label="Sreetwear 2026">
+        <img src="img/hero/3.jpg" alt="Marcas Streetwear en JF Store" onerror="this.remove()">
+      </div>
+
+      <div class="slider__progress" id="sliderProgress"></div>
+
+      <span class="hero__label" id="slideLabel">Drop 01 / Otoño 2026</span>
+
+      <div class="slider__controls">
+        <span class="slider__count">
+          <span id="slideCurrent">01</span> / <span id="slideTotal">03</span>
+        </span>
+        <button class="slider__btn" id="prevSlide" aria-label="Foto anterior">
+          <svg width="18" height="18" viewBox="0 0 24 24 " fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+        <button class="slider__btn" id="nextSlide" aria-label="Foto siguiente">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="perks">
+    <div class="perk">
+      <span class="perk__num">01</span>
+      <h3>Envíos nacionales</h3>
+      <p>Recibe tu pedido en 2 a 5 días hábiles.</p>
+    </div>
+    <div class="perk">
+      <span class="perk__num">02</span>
+      <h3>Pago seguro</h3>
+      <p>Paga contra entrega o por transferencia.</p>
+    </div>
+    <div class="perk">
+      <span class="perk__num">03</span>
+      <h3>Cambios fáciles</h3>
+      <p>Tienes 30 días para cambiar tu prenda.</p>
+    </div>
+    <div class="perk">
+      <span class="perk__num">04</span>
+      <h3>Asesoría por WhatsApp</h3>
+      <p>Te ayudamos con tallas y pedidos.</p>
+    </div>
+  </section>
+  <section class="products" id="productos">
+    <div class="section-head">
+      <div>
+        <span class="section-tag">Catálogo</span>
+        <h2 class="section-title" id="sectionTitle">Lo más nuevo</h2>
+      </div>
+      <span class="results" id="results">0 productos</span>
+    </div>
+
+    <div class="brand-tabs">
+      <button class="brand-tab active" data-brand="Todas">Todas</button>
+      <button class="brand-tab" data-brand="Básicos">Básicos</button>
+      <button class="brand-tab" data-brand="Oversize">Oversize</button>
+      <button class="brand-tab" data-brand="Streetwear">Streetwear</button>
+      <button class="brand-tab" data-brand="Deportivo">Deportivo</button>
+    </div>
+
+    <div class="filters">
+      <button class="filter active" data-category="todo">Todo</button>
+      <button class="filter" data-category="camisetas">Camisetas</button>
+      <button class="filter" data-category="buzos">Buzos</button>
+      <button class="filter" data-category="pantalones">Pantalones</button>
+      <button class="filter" data-category="zapatos">Zapatos</button>
+      <button class="filter" data-category="gorras">Gorras</button>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <section class="about" id="nosotros">
+    <div class="about__image reveal">
+      <img src="img/nosotros.jpg" alt="Equipo de JF Store" onerror="this.remove()">
+    </div>
+
+    <div class="about__content reveal">
+      <span class="section-tag">Nosotros</span>
+      <h2 class="section-title">Más que una tienda.</h2>
+      <p class="about__text">
+        JF Store nació con una idea sencilla: ropa urbana de buena calidad, con diseño propio
+        y a un precio justo. Pensamos cada prenda cómo se viste la calle hoy.
+      </p>
+      <p class="about__text">
+        Somos una tienda joven, hecha por gente joven, para los que tienen su propio estilo
+        y no le tienen miedo a mostrarlo.
+      </p>
+      <ul class="about__list">
+        <li>
+          <strong>Diseño propio</strong>
+          <span>Cada colección las creamos nosotros.</span>
+        </li>
+        <li>
+          <strong>Selección propia</strong>
+          <span>Escogemos cada referencia a mano.</span>
+        </li>
+        <li>
+          <strong>Atención real</strong>
+          <span>Te responde una persona, no una IA.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" id="contacto">
+    <div class="contact__info reveal">
+      <span class="section-tag">Contacto</span>
+      <h2 class="section-title">Hablemos.</h2>
+      <p class="contact__text">
+        ¿Dudas con una talla, un pedido o quieres saber qué llega nuevo? Escríbenos.
+      </p>
+      <ul class="contact__list">
+        <li>
+          <span>WhatsApp</span>
+          <a href="#" id="contactWhatsapp" target="_blank" rel="noopener">+57 300 000 0000</a>
+        </li>
+        <li>
+          <span>Correo</span>
+          <a href="mailto:hola@jfstore.com">hola@jfstore.com</a>
+        </li>
+        <li>
+          <span>Instagram</span>
+          <a href="#" target="_blank" rel="noopener">@Jf_Store</a>
+        </li>
+        <li>
+          <span>Horario</span>
+          <p>Lunes a Sábado, 9:00 a.m. - 7:00 p.m.</p>
+        </li>
+      </ul>
+    </div>
+
+    <form class="contact__form reveal" id="contactForm">
+      <label>
+        Nombre
+        <input type="text" id="contactNombre" placeholder="¿Cómo te llamas?" required>
+      </label>
+      <label>
+        Mensaje
+        <textarea id="contactMessage" rows="5" placeholder="Cuéntanos en qué te ayudamos" required></textarea>
+      </label>
+      <button type="submit" class="btn btn--light">Enviar por WhatsApp</button>
+    </form>
+  </section>
+
+  <footer class="footer">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="#" class="logo">JF STORE</a>
+        <p>Ropa urbana con diseño propio para los que marcan su propio estilo.</p>
+        <div class="footer__social">
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" id="footerWhatsapp" aria-label="Whatsapp" target="_blank" rel="noopener">
+            <i class="fa-brands fa-whatsapp"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h4>Colecciones</h4>
+        <a href="#productos" data-brand-link="Básicos">Básicos</a>
+        <a href="#productos" data-brand-link="Oversize">Oversize</a>
+        <a href="#productos" data-brand-link="Streetwear">Streetwear</a>
+        <a href="#productos" data-brand-link="Deportivo">Deportivo</a>
+      </div>
+
+      <div class="footer__col">
+        <h4>Tienda</h4>
+        <a href="#inicio">Inicio</a>
+        <a href="#productos">Productos</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+
+      <div class="footer__col">
+        <h4>Ayuda</h4>
+        <a href="#contacto">Envíos</a>
+        <a href="#contacto">Cambios y devoluciones</a>
+        <a href="#contacto">Guía de tallas</a>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© <span id="year"></span> JF Store. Todos los derechos reservados.</span>
+      <span>Diseño y desarrollo: <a href="https://github.com/jhonstivmarin" target="_blank" rel="noopener">Jhon Marín</a></span>
+    </div>
+
+    <div class="footer__big">JF STORE</div>
+  </footer>
+
+  <a href="#" class="whatsapp-float" id="whatsappFloat" target="_blank" rel="noopener"
+    aria-label="Escríbenos por WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+    <span>¿Dudas? Escríbenos</span>
+  </a>
+
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="cart" id="cart">
+    <div class="cart__header">
+      <h2>Tu carrito <span id="cartTotalItems">(0)</span></h2>
+      <button class="icon-btn" id="closeCart" aria-label="Cerrar carrito">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="cart__items" id="cartItems"></div>
+
+    <div class="cart__footer">
+      <div class="cart__total">
+        <span>Total</span>
+        <strong id="cartTotal">$0</strong>
+      </div>
+      <button class="btn btn--light cart__checkout" id="checkoutBtn">Finalizar pedido</button>
+      <button class="cart__clear" id="clearCart">Vaciar carrito</button>
+    </div>
+  </aside>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+
+</html>

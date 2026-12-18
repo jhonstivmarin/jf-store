@@ -2,18 +2,18 @@
 const products = [
   // Básico 
   { id: 1, name: 'Camiseta Básica Negra', collection: 'Básicos', category: 'camisetas', price: 59900, image: 'img/productos/1.jpg', tag: ''},
-  { id: 2, name: 'Hoddie Básico Gris', collection: 'Básicos', category: 'buzos', price: 129900, image: 'img/productos/2.jpg', tag: 'Nuevo'},
+  { id: 2, name: 'Hoodie Básico Gris', collection: 'Básicos', category: 'buzos', price: 129900, image: 'img/productos/2.jpg', tag: 'Nuevo'},
   { id: 3, name: 'Jogger Básico Negro', collection: 'Básicos', category: 'pantalones', price: 99900, image: 'img/productos/3.jpg', tag: ''},
   { id: 4, name: 'Gorra Básica Negra', collection: 'Básicos', category: 'gorras', price: 49900, image: 'img/productos/4.jpg', tag: ''},
 
   // Oversize
   { id: 5, name: 'Camiseta Oversize Blanca', collection: 'Oversize', category: 'camisetas', price: 79900, image: 'img/productos/5.jpg', tag: 'Top'},
-  { id: 6, name: 'Hoddie Oversize Beige', collection: 'Oversize', category: 'buzos', price: 149900, image: 'img/productos/6.jpg', tag: ''},
+  { id: 6, name: 'Hoodie Oversize Beige', collection: 'Oversize', category: 'buzos', price: 149900, image: 'img/productos/6.jpg', tag: ''},
   { id: 7, name: 'Camiseta Oversize Lavada', collection: 'Oversize', category: 'camisetas', price: 89900, image: 'img/productos/7.jpg', tag: 'Nuevo'},
   { id: 8, name: 'Pantalón Wide Leg', collection: 'Oversize', category: 'pantalones', price: 139900, image: 'img/productos/8.jpg', tag: ''},
 
   // Streetwear
-  { id: 9, name: 'Pantaló Cargo Verde', collection: 'Streetwear', category: 'pantalones', price: 149900, image: 'img/productos/9.jpg', tag: 'Top'},
+  { id: 9, name: 'Pantalón Cargo Verde', collection: 'Streetwear', category: 'pantalones', price: 149900, image: 'img/productos/9.jpg', tag: 'Top'},
   { id: 10, name: 'Buzo Cuello Redondo', collection: 'Streetwear', category: 'buzos', price: 119900, image: 'img/productos/10.jpg', tag: ''},
   { id: 11, name: 'Tenis Urbanos Blancos', collection: 'Streetwear', category: 'zapatos', price: 219900, image: 'img/productos/11.jpg', tag: ''},
   { id: 12, name: 'Gorra Truker', collection: 'Streetwear', category: 'gorras', price: 59900, image: 'img/productos/12.jpg', tag: 'Últimas'},
